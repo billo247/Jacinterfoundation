@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="JS/admin-auth.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <form id="postForm">
+        <p style="text-align: center; font-style: italic;">Write and Publish Content</p><br>
+
+        <input type="text" id="title" placeholder="Post title" required>
+
+        <div id="toolbar">
+            <button class="ql-bold"></button>
+            <button class="ql-italic"></button>
+            <button class="ql-underline"></button>
+            <button class="ql-link"></button>
+            <button class="ql-image"></button>
+            <button class="ql-list" value="ordered"></button>
+            <button class="ql-list" value="bullet"></button>
+        </div>
+
+        <div id="editor" style="height: 300px;"></div>
+
+        <input type="file" id="images" multiple accept="image/*" style="display: none;">
+
+        <button id="submitpost" type="submit" class="btn">Publish</button><br>
+    </form>
+
+    <button id="logout" class="lout">Log Out</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+
+    <script>
+        // Initialize Quill globally so adminpost.js can see it
+        window.quill = new Quill("#editor", {
+            theme: "snow",
+            modules: {
+                toolbar: { container: "#toolbar" }
+            },
+            placeholder: "Write your post..."
+        });
+
+        // Handle the image button click
+        const toolbar = window.quill.getModule("toolbar");
+        toolbar.addHandler("image", () => {
+            document.getElementById("images").click();
+        });
+    </script>
+
+    <script type="module" src="JS/adminpost.js"></script>
+</body>
+
+</html>

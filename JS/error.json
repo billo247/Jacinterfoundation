@@ -1,0 +1,49 @@
+{
+  "message": "Network Error",
+  "name": "AxiosError",
+  "code": "ERR_NETWORK",
+  "config": {
+    "transitional": {
+      "silentJSONParsing": true,
+      "forcedJSONParsing": true,
+      "clarifyTimeoutError": false
+    },
+    "transformRequest": [null],
+    "transformResponse": [null],
+    "timeout": 0,
+    "xsrfCookieName": "XSRF-TOKEN",
+    "xsrfHeaderName": "X-XSRF-TOKEN",
+    "maxContentLength": -1,
+    "maxBodyLength": -1,
+    "env": {},
+    "headers": {
+      "Accept": "application/json, text/plain, */*",
+      "Content-Type": "application/json",
+      "accept-language": "en-US",
+      "x-ms-client-session-id": "e8ca7f30-facd-11f0-b5c1-c57a459e8229",
+      "x-ms-client-request-id": "ae095b99-a869-4a19-9416-6bbe86ab6df4",
+      "authorization": ""
+    },
+    "operationName": "PROCESSSIMPLE:PATCH/PROVIDERS/MICROSOFT.PROCESSSIMPLE/ENVIRONMENTS/FLOWS/",
+    "params": {
+      "api-version": "1",
+      "$expand": "properties.connectionreferences.apidefinition,properties.definitionsummary.operations.apioperation,operationDefinition,plan,properties.throttleData,properties.estimatedsuspensiondata,properties.licenseData,properties.billingContext,properties.throttlingBehavior,properties.powerFlowType,properties.protectionStatus,properties.owningUser",
+      "telemetryMetadata": "{\"modifiedSources\":\"Portal\"}"
+    },
+    "method": "patch",
+    "url": "https://default12a3af23a7694654847f958f3d479f.4a.environment.api.powerplatform.com/powerautomate/flows/5b88b737-f9ff-7834-645c-bfb75bb2831e",
+    "data": "{\"properties\":{\"connectionReferences\":{\"shared_sharepointonline\":{\"id\":\"/providers/Microsoft.PowerApps/apis/shared_sharepointonline\",\"connectionReferenceLogicalName\":\"new_sharedsharepointonline_50d82\",\"connectionName\":\"shared-sharepointonl-9b32a3c2-5994-4339-b2f4-d22d99084aaa\",\"source\":\"Embedded\"},\"shared_office365\":{\"id\":\"/providers/Microsoft.PowerApps/apis/shared_office365\",\"connectionReferenceLogicalName\":\"new_sharedoffice365_d84b1\",\"connectionName\":\"shared-office365-4e59946b-ce52-4098-a7d4-72e7f6ef5b69\",\"source\":\"Embedded\"}},\"definition\":{\"$schema\":\"https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#\",\"contentVersion\":\"undefined\",\"parameters\":{\"$authentication\":{\"defaultValue\":{},\"type\":\"SecureObject\"},\"$connections\":{\"defaultValue\":{},\"type\":\"Object\"}},\"triggers\":{\"Recurrence\":{\"type\":\"Recurrence\",\"recurrence\":{\"frequency\":\"Day\",\"interval\":1,\"startTime\":\"2026-01-16T10:00:00.000Z\"}}},\"actions\":{\"Apply_to_each\":{\"type\":\"Foreach\",\"foreach\":\"@outputs('Get_items')?['body/value']\",\"actions\":{\"After_End_Date\":{\"type\":\"If\",\"expression\":{\"and\":[{\"greater\":[\"@utcNow()\",\"@items('Apply_to_each')?['ContractEndDate']\"]}]},\"actions\":{\"Is_it_Tuesday\":{\"type\":\"If\",\"expression\":{\"and\":[{\"equals\":[\"@dayOfWeek(utcNow())\",2]}]},\"actions\":{\"For_each\":{\"type\":\"foreach\",\"foreach\":\"@outputs('Get_items')?['body/value']\",\"actions\":{\"Guarantee_Amount_Collected\":{\"type\":\"If\",\"expression\":{\"and\":[{\"equals\":[\"@items('For_each')?['GuaranteeAmountStatus/Value']\",\"Collected\"]}]},\"actions\":{},\"else\":{\"actions\":{\"Send_an_email_(V2)_1\":{\"type\":\"OpenApiConnection\",\"inputs\":{\"parameters\":{\"emailMessage/To\":\"Edward.AnaneBrempong@gh.nestle.com\",\"emailMessage/Subject\":\"Tuesday\",\"emailMessage/Body\":\"<p class=\\\"editor-paragraph\\\">Tuesday reminder</p>\",\"emailMessage/Importance\":\"Normal\"},\"host\":{\"apiId\":\"/providers/Microsoft.PowerApps/apis/shared_office365\",\"operationId\":\"SendEmailV2\",\"connectionName\":\"shared_office365\"}}},\"Update_item_1\":{\"type\":\"OpenApiConnection\",\"inputs\":{\"parameters\":{\"dataset\":\"https://nestle.sharepoint.com/teams/DataAnalyticsandVisualization\",\"table\":\"23d41850-4c9c-4231-ad34-64dead570c73\",\"id\":\"@items()?['ID']\",\"item/LandlordName\":\"@items()?['LandlordName']\",\"item/ContractStartDate\":\"@items()?['ContractStartDate']\",\"item/ContractStatus/Value\":\"Completed\",\"item/ReminderStatus/Value\":\"Reminder Sent\",\"item/GuaranteeAmountStatus/Value\":\"Pending\"},\"host\":{\"apiId\":\"/providers/Microsoft.PowerApps/apis/shared_sharepointonline\",\"operationId\":\"PatchItem\",\"connectionName\":\"shared_sharepointonline\"}},\"runAfter\":{\"Send_an_email_(V2)_1\":[\"SUCCEEDED\"]}}}}}}}},\"else\":{\"actions\":{}}}},\"else\":{\"actions\":{}},\"runAfter\":{\"Condition\":[\"Succeeded\"]}},\"Condition\":{\"type\":\"If\",\"expression\":{\"and\":[{\"equals\":[\"@item()?['ContractEndDate']\",\"@formatDateTime(addDays(utcNow(),30),'yyyy-MM-dd')\"]}]},\"actions\":{\"Send_an_email_(V2)\":{\"type\":\"OpenApiConnection\",\"inputs\":{\"parameters\":{\"emailMessage/To\":\"Edward.AnaneBrempong@gh.nestle.com\",\"emailMessage/Subject\":\"Reminder\",\"emailMessage/Body\":\"<p class=\\\"editor-paragraph\\\">This is a reminder that the scheduled end date for &lt;b&gt;&lt;/b&gt;<br>is in 30 days.</p><br>\",\"emailMessage/Importance\":\"Normal\"},\"host\":{\"apiId\":\"/providers/Microsoft.PowerApps/apis/shared_office365\",\"operationId\":\"SendEmailV2\",\"connectionName\":\"shared_office365\"}}},\"Update_item\":{\"type\":\"OpenApiConnection\",\"inputs\":{\"parameters\":{\"dataset\":\"https://nestle.sharepoint.com/teams/DataAnalyticsandVisualization\",\"table\":\"23d41850-4c9c-4231-ad34-64dead570c73\",\"id\":\"@items()?['ID']\",\"item/LandlordName\":\"@items()?['LandlordName']\",\"item/ContractStartDate\":\"@items()?['ContractStartDate']\",\"item/ReminderStatus/Value\":\"Reminder Sent\"},\"host\":{\"apiId\":\"/providers/Microsoft.PowerApps/apis/shared_sharepointonline\",\"operationId\":\"PatchItem\",\"connectionName\":\"shared_sharepointonline\"}},\"runAfter\":{\"Send_an_email_(V2)\":[\"SUCCEEDED\"]}}},\"else\":{\"actions\":{}}}},\"runAfter\":{\"Get_items\":[\"Succeeded\"]}},\"Terminate\":{\"type\":\"Terminate\",\"inputs\":{\"runStatus\":\"Succeeded\"},\"runAfter\":{\"Apply_to_each\":[\"Succeeded\"]}},\"Get_items\":{\"type\":\"OpenApiConnection\",\"inputs\":{\"parameters\":{\"dataset\":\"https://nestle.sharepoint.com/teams/DataAnalyticsandVisualization\",\"table\":\"23d41850-4c9c-4231-ad34-64dead570c73\"},\"host\":{\"apiId\":\"/providers/Microsoft.PowerApps/apis/shared_sharepointonline\",\"operationId\":\"GetItems\",\"connectionName\":\"shared_sharepointonline\"}},\"runAfter\":{}}}},\"displayName\":\"Copy of - 30-Day Reminder\",\"environment\":{\"name\":\"Default-12a3af23-a769-4654-847f-958f3d479f4a\"},\"workflowEntityId\":\"5b88b737-f9ff-7834-645c-bfb75bb2831e\"},\"name\":\"5b88b737-f9ff-7834-645c-bfb75bb2831e\",\"telemetryMetadata\":{\"modifiedSources\":\"Portal\"}}",
+    "team": "PowerAutomate",
+    "bodyDetails": { "locale": "en-US" },
+    "axios-retry": { "retryCount": 0, "lastRequestTime": 1769508629956 },
+    "context": {
+      "ppapiContext": {
+        "endpoint": "default12a3af23a7694654847f958f3d479f.4a.environment.api.powerplatform.com"
+      }
+    },
+    "knownServiceId": "ppapi-pauto",
+    "activityId": "0ad7aee3-a95d-41d7-9436-2c41de98f85d"
+  },
+  "request": {},
+  "isAxiosError": true
+}
